@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import Script from 'next/script'
+import Link from 'next/link'
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from 'framer-motion'
 import { 
   Phone, Mail, MapPin, MessageCircle, Calendar, Shield, Award, 
@@ -17,24 +19,23 @@ const translations = {
   en: {
     nav: {
       home: 'Home',
-      about: 'About Maria',
+      about: 'About Us',
       services: 'Services',
-      testimonial: 'My Promise',
+      testimonial: 'Our Promise',
       contact: 'Contact'
     },
     hero: {
-      greeting: 'Hello, I\'m',
-      name: 'Maria',
-      role: 'Canvasser & Office Assistant',
-      company: 'at S New Roof',
-      subtitle: 'Your Trusted Roofing Expert in Orange County & LA County',
+      greeting: 'Welcome to',
+      name: 'S NEW ROOF',
+      tagline: 'Your Trusted Roofing Partner',
+      subtitle: 'Professional Roofing Services for Orange County & LA County Homeowners',
       cta: 'Get Free Inspection',
-      ctaSecondary: 'Contact Me'
+      ctaSecondary: 'Contact Us'
     },
     about: {
-      title: 'About Maria',
-      subtitle: 'Your Dedicated Roofing Professional',
-      description: 'With years of experience in the roofing industry, I am committed to helping homeowners protect their most valuable investment - their home. As a canvasser and office assistant at S New Roof, I bridge the gap between quality roofing services and the families who need them.',
+      title: 'About S NEW ROOF',
+      subtitle: 'Excellence in Every Project',
+      description: 'With over 15 years of experience in the roofing industry, S NEW ROOF is committed to helping homeowners protect their most valuable investment - their home. We deliver quality roofing services with integrity, professionalism, and craftsmanship that stands the test of time.',
       points: [
         'Dedicated to serving Orange County & LA County homeowners',
         'Expert knowledge of roofing solutions for Southern California climate',
@@ -49,41 +50,46 @@ const translations = {
         {
           title: 'Roof Installation',
           description: 'Professional installation with premium materials and expert craftsmanship for lasting protection.',
-          icon: Home
+          icon: Home,
+          slug: 'roof-installation'
         },
         {
           title: 'Roof Replacement',
           description: 'Complete roof replacement services using top-quality shingles and materials.',
-          icon: Building
+          icon: Building,
+          slug: 'roof-replacement'
         },
         {
           title: 'Roof Repair',
           description: 'Quick and reliable repairs for leaks, storm damage, and wear and tear.',
-          icon: Wrench
+          icon: Wrench,
+          slug: 'roof-repair'
         },
         {
           title: 'Free Inspections',
           description: 'Comprehensive roof inspections to identify issues before they become problems.',
-          icon: Shield
+          icon: Shield,
+          slug: 'free-inspections'
         }
-      ]
+      ],
+      learnMore: 'Learn More'
     },
     testimonial: {
-      title: 'Maria\'s Promise to You',
-      subtitle: 'A Personal Message from Maria',
-      quote: 'Every home tells a story, and every roof protects that story. When I knock on your door, I\'m not just offering a service - I\'m offering peace of mind. I understand that your home is your sanctuary, your family\'s safe haven. That\'s why I promise to treat your home with the same care and respect I would give my own. At S New Roof, we don\'t just fix roofs; we protect families, preserve memories, and build trust that lasts a lifetime. Let me show you why hundreds of homeowners across Orange County and LA County have chosen to work with us.',
+      title: 'Our Promise to You',
+      subtitle: 'Committed to Excellence',
+      quote: 'Every home tells a story, and every roof protects that story. At S NEW ROOF, we don\'t just provide roofing services - we deliver peace of mind. We understand that your home is your sanctuary, your family\'s safe haven. That\'s why we promise to treat your home with the same care and respect we would give our own. We don\'t just fix roofs; we protect families, preserve memories, and build trust that lasts a lifetime.',
       highlights: [
         'Honest assessments with no pressure',
         'Clear communication every step of the way',
         'Quality workmanship guaranteed',
-        'Your satisfaction is my priority'
+        'Your satisfaction is our priority'
       ]
     },
     whyUs: {
-      title: 'Why Choose S New Roof?',
+      title: 'Why Choose S NEW ROOF?',
       subtitle: 'Excellence in Every Project',
       stats: [
-        { number: '20+', label: 'Years Experience' },
+        { number: '15+', label: 'Years Experience' },
         { number: '500+', label: 'Happy Customers' },
         { number: '100%', label: 'Satisfaction' },
         { number: '24/7', label: 'Support' }
@@ -110,41 +116,40 @@ const translations = {
       hoursValue: 'Mon-Sat: 8AM - 6PM',
       whatsapp: 'WhatsApp Me',
       bookNow: 'Book Free Inspection',
-      qrTitle: 'Scan to Save My Contact'
+      qrTitle: 'Scan to Upload Your Roof Damage Photo'
     },
     footer: {
-      company: 'S New Roof Inc.',
+      company: 'S NEW ROOF Inc.',
       tagline: 'Excellence is our standard.',
       rights: 'All Rights Reserved',
-      poweredBy: 'Professional Landing Page for Maria'
+      poweredBy: 'Professional Roofing Services'
     }
   },
   es: {
     nav: {
       home: 'Inicio',
-      about: 'Sobre María',
+      about: 'Sobre Nosotros',
       services: 'Servicios',
-      testimonial: 'Mi Promesa',
+      testimonial: 'Nuestra Promesa',
       contact: 'Contacto'
     },
     hero: {
-      greeting: 'Hola, soy',
-      name: 'María',
-      role: 'Promotora y Asistente de Oficina',
-      company: 'en S New Roof',
-      subtitle: 'Su Experta en Techos de Confianza en el Condado de Orange y LA',
+      greeting: 'Bienvenido a',
+      name: 'S NEW ROOF',
+      tagline: 'Su Socio de Techos de Confianza',
+      subtitle: 'Servicios Profesionales de Techos para Propietarios del Condado de Orange y LA',
       cta: 'Inspección Gratis',
-      ctaSecondary: 'Contáctame'
+      ctaSecondary: 'Contáctenos'
     },
     about: {
-      title: 'Sobre María',
-      subtitle: 'Su Profesional de Techos Dedicada',
-      description: 'Con años de experiencia en la industria de techos, estoy comprometida a ayudar a los propietarios a proteger su inversión más valiosa: su hogar. Como promotora y asistente de oficina en S New Roof, conecto los servicios de techos de calidad con las familias que los necesitan.',
+      title: 'Sobre S NEW ROOF',
+      subtitle: 'Excelencia en Cada Proyecto',
+      description: 'Con más de 15 años de experiencia en la industria de techos, S NEW ROOF está comprometido a ayudar a los propietarios a proteger su inversión más valiosa: su hogar. Ofrecemos servicios de techos de calidad con integridad, profesionalismo y artesanía que resiste la prueba del tiempo.',
       points: [
-        'Dedicada a servir a los propietarios del Condado de Orange y LA',
+        'Dedicados a servir a los propietarios del Condado de Orange y LA',
         'Conocimiento experto de soluciones de techos para el clima del sur de California',
-        'Comprometida con la comunicación honesta y transparente',
-        'Apasionada por ayudar a las familias a proteger sus hogares'
+        'Comprometidos con la comunicación honesta y transparente',
+        'Apasionados por ayudar a las familias a proteger sus hogares'
       ]
     },
     services: {
@@ -154,41 +159,46 @@ const translations = {
         {
           title: 'Instalación de Techos',
           description: 'Instalación profesional con materiales premium y artesanía experta para protección duradera.',
-          icon: Home
+          icon: Home,
+          slug: 'roof-installation'
         },
         {
           title: 'Reemplazo de Techos',
           description: 'Servicios completos de reemplazo usando tejas y materiales de alta calidad.',
-          icon: Building
+          icon: Building,
+          slug: 'roof-replacement'
         },
         {
           title: 'Reparación de Techos',
           description: 'Reparaciones rápidas y confiables para fugas, daños por tormentas y desgaste.',
-          icon: Wrench
+          icon: Wrench,
+          slug: 'roof-repair'
         },
         {
           title: 'Inspecciones Gratis',
           description: 'Inspecciones completas de techos para identificar problemas antes de que se agraven.',
-          icon: Shield
+          icon: Shield,
+          slug: 'free-inspections'
         }
-      ]
+      ],
+      learnMore: 'Más Información'
     },
     testimonial: {
-      title: 'La Promesa de María para Usted',
-      subtitle: 'Un Mensaje Personal de María',
-      quote: 'Cada hogar cuenta una historia, y cada techo protege esa historia. Cuando toco su puerta, no solo ofrezco un servicio: ofrezco tranquilidad. Entiendo que su hogar es su santuario, el refugio seguro de su familia. Por eso prometo tratar su hogar con el mismo cuidado y respeto que le daría al mío. En S New Roof, no solo arreglamos techos; protegemos familias, preservamos recuerdos y construimos confianza que dura toda la vida. Permítame mostrarle por qué cientos de propietarios en el Condado de Orange y el Condado de LA han elegido trabajar con nosotros.',
+      title: 'Nuestra Promesa para Usted',
+      subtitle: 'Comprometidos con la Excelencia',
+      quote: 'Cada hogar cuenta una historia, y cada techo protege esa historia. En S NEW ROOF, no solo proporcionamos servicios de techos: ofrecemos tranquilidad. Entendemos que su hogar es su santuario, el refugio seguro de su familia. Por eso prometemos tratar su hogar con el mismo cuidado y respeto que le daríamos al nuestro. No solo arreglamos techos; protegemos familias, preservamos recuerdos y construimos confianza que dura toda la vida.',
       highlights: [
         'Evaluaciones honestas sin presión',
         'Comunicación clara en cada paso',
         'Trabajo de calidad garantizado',
-        'Su satisfacción es mi prioridad'
+        'Su satisfacción es nuestra prioridad'
       ]
     },
     whyUs: {
-      title: '¿Por Qué Elegir S New Roof?',
+      title: '¿Por Qué Elegir S NEW ROOF?',
       subtitle: 'Excelencia en Cada Proyecto',
       stats: [
-        { number: '20+', label: 'Años de Experiencia' },
+        { number: '15+', label: 'Años de Experiencia' },
         { number: '500+', label: 'Clientes Felices' },
         { number: '100%', label: 'Satisfacción' },
         { number: '24/7', label: 'Soporte' }
@@ -215,13 +225,13 @@ const translations = {
       hoursValue: 'Lun-Sáb: 8AM - 6PM',
       whatsapp: 'WhatsApp',
       bookNow: 'Reservar Inspección Gratis',
-      qrTitle: 'Escanee para Guardar Mi Contacto'
+      qrTitle: 'Escanee para Subir Su Foto de Daño del Techo'
     },
     footer: {
-      company: 'S New Roof Inc.',
+      company: 'S NEW ROOF Inc.',
       tagline: 'La excelencia es nuestro estándar.',
       rights: 'Todos los Derechos Reservados',
-      poweredBy: 'Página de Aterrizaje Profesional para María'
+      poweredBy: 'Servicios Profesionales de Techos'
     }
   }
 }
@@ -239,7 +249,7 @@ const companyInfo = {
   whatsappNumber: '17147704756' // Format: country code + number without symbols
 }
 
-export default function MariaLandingPage() {
+export default function SNewRoofLandingPage() {
   const [language, setLanguage] = useState<Language>('en')
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -258,7 +268,7 @@ export default function MariaLandingPage() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const whatsappLink = `https://wa.me/${companyInfo.whatsappNumber}?text=${encodeURIComponent(language === 'en' ? 'Hi Maria! I\'m interested in learning more about your roofing services.' : '¡Hola María! Estoy interesado en conocer más sobre sus servicios de techos.')}`
+  const whatsappLink = `https://wa.me/${companyInfo.whatsappNumber}?text=${encodeURIComponent(language === 'en' ? 'Hi! I\'m interested in learning more about your roofing services.' : '¡Hola! Estoy interesado en conocer más sobre sus servicios de techos.')}`
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id)
@@ -269,7 +279,8 @@ export default function MariaLandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
+    <div className="min-h-screen flex flex-col bg-white">
       {/* Navigation */}
       <motion.nav
         initial={{ y: -100 }}
@@ -286,12 +297,12 @@ export default function MariaLandingPage() {
               whileHover={{ scale: 1.02 }}
             >
               <img 
-                src="https://i.ibb.co/JjCXRQw9/snr-linkedin-icon-26-sc-original-blue-1.jpg" 
-                alt="S New Roof Logo" 
+                src="https://i.ibb.co.com/JjSZ3fF8/Untitled-design-2.png" 
+                alt="S NEW ROOF Logo" 
                 className="h-10 w-10 sm:h-12 sm:w-12 rounded-full object-cover shadow-md"
               />
               <div className="hidden sm:block">
-                <span className={`font-bold text-lg ${scrolled ? 'text-slate-800' : 'text-white'}`}>S New Roof</span>
+                <span className={`font-bold text-lg ${scrolled ? 'text-slate-800' : 'text-white'}`}>S NEW ROOF</span>
                 <p className={`text-xs ${scrolled ? 'text-slate-500' : 'text-white/80'}`}>Excellence is our standard</p>
               </div>
             </motion.div>
@@ -370,14 +381,17 @@ export default function MariaLandingPage() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-white shadow-lg"
+              className="md:hidden bg-white/95 backdrop-blur-lg shadow-xl border-t border-slate-100"
             >
-              <div className="px-4 py-4 space-y-2">
+              <div className="px-4 py-4 space-y-1">
                 {['home', 'about', 'services', 'testimonial', 'contact'].map((item) => (
                   <button
                     key={item}
-                    onClick={() => scrollToSection(item)}
-                    className="block w-full text-left px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg capitalize"
+                    onClick={() => {
+                      scrollToSection(item)
+                      setIsMenuOpen(false)
+                    }}
+                    className="block w-full text-left px-5 py-4 text-slate-700 hover:bg-amber-50 hover:text-amber-700 rounded-xl font-medium transition-all duration-200 capitalize text-lg active:scale-[0.98]"
                   >
                     {t.nav[item as keyof typeof t.nav]}
                   </button>
@@ -399,33 +413,34 @@ export default function MariaLandingPage() {
           style={{ y }}
           className="absolute inset-0 z-0"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" />
+          {/* Main Background Image */}
           <img 
-            src="/images/hero-home.png" 
+            src="https://i.ibb.co.com/B24nx3qr/Whats-App-Image-2026-03-06-at-9-54-45-AM-1.jpg" 
             alt="Beautiful home with new roof"
-            className="absolute inset-0 w-full h-full object-cover opacity-40"
+            className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent" />
+          {/* Gradient Overlays for Impressive Look */}
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-amber-900/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-slate-900/50" />
+          {/* Animated Gradient Overlay */}
+          <motion.div 
+            className="absolute inset-0 bg-gradient-to-r from-amber-500/10 via-transparent to-amber-500/10"
+            animate={{ opacity: [0.3, 0.5, 0.3] }}
+            transition={{ duration: 4, repeat: Infinity }}
+          />
         </motion.div>
 
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          {[...Array(20)].map((_, i) => (
-            <motion.div
+        {/* Animated Background Particles - using CSS animation instead of JS to avoid hydration issues */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+          {[...Array(30)].map((_, i) => (
+            <div
               key={i}
-              className="absolute w-2 h-2 bg-amber-400/20 rounded-full"
-              initial={{
-                x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1000),
-                y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 800),
-              }}
-              animate={{
-                y: [null, -20, 20, -20],
-                opacity: [0.2, 0.5, 0.2],
-              }}
-              transition={{
-                duration: 5 + Math.random() * 5,
-                repeat: Infinity,
-                delay: Math.random() * 2,
+              className="absolute w-1 h-1 bg-amber-400/30 rounded-full animate-pulse"
+              style={{
+                left: `${(i * 37) % 100}%`,
+                top: `${(i * 53) % 100}%`,
+                animationDelay: `${i * 0.2}s`,
+                animationDuration: `${3 + (i % 3)}s`,
               }}
             />
           ))}
@@ -449,7 +464,7 @@ export default function MariaLandingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-amber-400 text-lg sm:text-xl mb-2"
+            className="text-amber-400 text-base sm:text-lg md:text-xl mb-2"
           >
             {t.hero.greeting}
           </motion.p>
@@ -458,7 +473,7 @@ export default function MariaLandingPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-5xl sm:text-6xl md:text-7xl font-bold text-white mb-4"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-3 sm:mb-4 tracking-tight leading-tight"
           >
             {t.hero.name}
           </motion.h1>
@@ -467,25 +482,16 @@ export default function MariaLandingPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="text-xl sm:text-2xl text-slate-300 mb-2"
+            className="text-lg sm:text-xl md:text-2xl text-amber-400 font-semibold mb-4 sm:mb-6"
           >
-            {t.hero.role}
+            {t.hero.tagline}
           </motion.p>
 
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-lg sm:text-xl text-amber-400 font-semibold mb-6"
-          >
-            {t.hero.company}
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="text-lg sm:text-xl text-slate-400 mb-10 max-w-2xl mx-auto"
+            className="text-base sm:text-lg md:text-xl text-slate-300 mb-8 sm:mb-10 max-w-2xl mx-auto px-4"
           >
             {t.hero.subtitle}
           </motion.p>
@@ -493,21 +499,21 @@ export default function MariaLandingPage() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            transition={{ duration: 0.8, delay: 0.7 }}
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4"
           >
             <Button
               size="lg"
-              className="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-8 py-6 text-lg shadow-2xl shadow-amber-500/30 transition-all hover:shadow-amber-500/50 hover:scale-105"
+              className="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg shadow-2xl shadow-amber-500/30 transition-all hover:shadow-amber-500/50 hover:scale-105 w-full sm:w-auto"
               onClick={() => window.open(companyInfo.bookingUrl, '_blank')}
             >
-              <Calendar className="mr-2 h-5 w-5" />
+              <Calendar className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
               {t.hero.cta}
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="border-white/30 text-white hover:bg-white/10 px-8 py-6 text-lg backdrop-blur-sm"
+              className="border-white/30 text-white hover:bg-white/10 px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg backdrop-blur-sm w-full sm:w-auto"
               onClick={() => scrollToSection('contact')}
             >
               {t.hero.ctaSecondary}
@@ -533,7 +539,7 @@ export default function MariaLandingPage() {
         </motion.div>
       </section>
 
-      {/* About Maria Section */}
+      {/* About Section */}
       <section id="about" className="py-20 sm:py-32 bg-gradient-to-b from-slate-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -551,9 +557,10 @@ export default function MariaLandingPage() {
                   className="relative z-10 rounded-2xl overflow-hidden shadow-2xl"
                 >
                   <img
-                    src="/images/maria-profile.png"
-                    alt="Maria - S New Roof"
+                    src="/images/hero-home.png"
+                    alt="S NEW ROOF - Professional Roofing Services"
                     className="w-full max-w-md mx-auto"
+                    loading="lazy"
                   />
                 </motion.div>
                 {/* Decorative Elements */}
@@ -630,8 +637,8 @@ export default function MariaLandingPage() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="h-full group hover:shadow-xl transition-all duration-300 border-0 bg-gradient-to-br from-slate-50 to-white hover:from-amber-50 hover:to-white overflow-hidden">
-                  <CardContent className="p-6 relative">
+                <Card className="h-full group hover:shadow-xl transition-all duration-300 border-0 bg-gradient-to-br from-slate-50 to-white hover:from-amber-50 hover:to-white overflow-hidden flex flex-col">
+                  <CardContent className="p-6 relative flex flex-col flex-grow">
                     <motion.div
                       whileHover={{ scale: 1.1, rotate: 5 }}
                       className="w-14 h-14 bg-gradient-to-br from-amber-400 to-amber-500 rounded-xl flex items-center justify-center mb-4 shadow-lg shadow-amber-500/30"
@@ -641,11 +648,18 @@ export default function MariaLandingPage() {
                     <h3 className="text-xl font-semibold text-slate-800 mb-2 group-hover:text-amber-700 transition-colors">
                       {service.title}
                     </h3>
-                    <p className="text-slate-600">
+                    <p className="text-slate-600 mb-4 flex-grow">
                       {service.description}
                     </p>
+                    <Link 
+                      href={`/services/${service.slug}`}
+                      className="inline-flex items-center text-amber-600 hover:text-amber-700 font-medium text-sm group/link"
+                    >
+                      {t.services.learnMore}
+                      <ArrowRight className="ml-1 h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
+                    </Link>
                     {/* Hover gradient effect */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-amber-100/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-amber-100/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                   </CardContent>
                 </Card>
               </motion.div>
@@ -654,12 +668,12 @@ export default function MariaLandingPage() {
         </div>
       </section>
 
-      {/* Maria's Promise/Testimonial Section */}
+      {/* Our Promise/Testimonial Section */}
       <section id="testimonial" className="py-20 sm:py-32 relative overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" />
         <div className="absolute inset-0 opacity-10">
-          <img src="/images/pattern-bg.png" alt="" className="w-full h-full object-cover" />
+          <img src="/images/pattern-bg.png" alt="" className="w-full h-full object-cover" loading="lazy" />
         </div>
         
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -949,30 +963,33 @@ export default function MariaLandingPage() {
                 <CardContent className="p-8 text-center">
                   <div className="mb-6">
                     <img
-                      src="/images/maria-profile.png"
-                      alt="Maria"
+                      src="https://i.ibb.co.com/JjSZ3fF8/Untitled-design-2.png"
+                      alt="S NEW ROOF Logo"
                       className="w-24 h-24 rounded-full mx-auto border-4 border-amber-200 shadow-lg object-cover"
+                      loading="lazy"
                     />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-800 mb-1">{t.hero.name}</h3>
-                  <p className="text-amber-600 font-medium mb-6">{t.hero.role}</p>
+                  <h3 className="text-xl font-bold text-slate-800 mb-1">S NEW ROOF</h3>
+                  <p className="text-amber-600 font-medium mb-6">Your Trusted Roofing Partner</p>
                   
                   <div className="bg-slate-50 rounded-xl p-4 mb-4">
                     <p className="text-sm text-slate-600 mb-3">{t.contact.qrTitle}</p>
                     <img
-                      src={`/api/qrcode?url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : companyInfo.website)}`}
-                      alt="QR Code"
+                      src="https://i.ibb.co.com/Gv8Sq4Xg/Maria-QR-Form.png"
+                      alt="QR Code - Upload Roof Damage Photo"
                       className="w-48 h-48 mx-auto rounded-lg"
+                      loading="lazy"
                     />
                   </div>
                   
                   <div className="flex items-center justify-center gap-2 text-sm text-slate-500">
                     <img 
-                      src="https://i.ibb.co/JjCXRQw9/snr-linkedin-icon-26-sc-original-blue-1.jpg" 
-                      alt="S New Roof" 
+                      src="https://i.ibb.co.com/0RZwPVxK/Untitled-design-5.png" 
+                      alt="S NEW ROOF" 
                       className="w-6 h-6 rounded-full"
+                      loading="lazy"
                     />
-                    <span>S New Roof Inc.</span>
+                    <span>S NEW ROOF Inc.</span>
                   </div>
                 </CardContent>
               </Card>
@@ -997,14 +1014,15 @@ export default function MariaLandingPage() {
       </motion.a>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-white py-12">
+      <footer className="mt-auto bg-slate-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-3">
               <img 
-                src="https://i.ibb.co/JjCXRQw9/snr-linkedin-icon-26-sc-original-blue-1.jpg" 
-                alt="S New Roof Logo" 
+                src="https://i.ibb.co.com/0RZwPVxK/Untitled-design-5.png" 
+                alt="S NEW ROOF Logo" 
                 className="h-12 w-12 rounded-full"
+                loading="lazy"
               />
               <div>
                 <h3 className="font-bold text-lg">{t.footer.company}</h3>
@@ -1027,5 +1045,11 @@ export default function MariaLandingPage() {
         </div>
       </footer>
     </div>
+    <Script
+      src="https://link.msgsndr.com/js/external-tracking.js"
+      strategy="afterInteractive"
+      data-tracking-id="tk_f0a09374a6094ab9a4c1345ca43b3c48"
+    />
+  </>
   )
 }
